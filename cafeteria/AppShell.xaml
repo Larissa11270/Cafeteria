@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="cafeteria.AppShell"
+    xmlns="http://microsoft.com"
+    xmlns:x="http://microsoft.com"
+    xmlns:views="clr-namespace:cafeteria.Views"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{StaticResource CremeFundo}"
+    Shell.BackgroundColor="{StaticResource CafeEscuro}"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White">
+
+    <!-- Cabeçalho do Menu Lateral -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout BackgroundColor="{StaticResource CafeEscuro}" Padding="20">
+            <Label Text="☕ Cafeteria Grão Mestre" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <Label Text="O melhor café da região" TextColor="#D7CCC8" FontSize="14"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Início e Cardápio" FlyoutDisplayOptions="AsMultipleItems">
+
+        <!-- Aba 1 do Rodapé -->
+        <Tab Title="Home">
+            <Tab.Icon>
+                <FontImageSource Glyph="🏠" Color="White" Size="20"/>
+            </Tab.Icon>
+            <ShellContent Title="Início" ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
+        </Tab>
+
+        <Tab Title="Cardápio">
+            <Tab.Icon>
+                <FontImageSource Glyph="☕" Color="White" Size="20"/>
+            </Tab.Icon>
+            <ShellContent Title="Cafés Quentes" ContentTemplate="{DataTemplate views:CafesQuentesPage}" Route="CafesQuentesPage" />
+            <ShellContent Title="Cafés Gelados" ContentTemplate="{DataTemplate views:CafesGeladosPage}" Route="CafesGeladosPage" />
+        </Tab>
+
+       
+        <Tab Title="Promoções">
+            <Tab.Icon>
+                <FontImageSource Glyph="🏷️" Color="White" Size="20"/>
+            </Tab.Icon>
+            <ShellContent Title="Ofertas" ContentTemplate="{DataTemplate views:PromocoesPage}" Route="PromocoesPage" />
+        </Tab>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sobre Nós">
+        <FlyoutItem.Icon>
+            <FontImageSource Glyph="ℹ️" Color="{StaticResource CafeEscuro}" Size="20"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:SobrePage}" Route="SobrePage" />
+    </FlyoutItem>
+
+</Shell>
