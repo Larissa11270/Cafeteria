@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="cafeteria.Views.HomePage"
-             Title="HomePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="cafeteria.Views.HomePage"
+Title="Cafeteria Grão Mestre"
+BackgroundColor="{StaticResource CremeFundo}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Bem-vindo(a)!" Style="{StaticResource TituloPagina}" />
+            <Label Text="Escolha uma opção abaixo para explorar nosso menu:" TextColor="{StaticResource CafeMedio}" />
+            
+            <!-- CARD 1: Abre a página Tab de Cafés Quentes -->
+            <Border Style="{StaticResource CardCafeteria}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardCafesTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Label Text="Cardápio de Cafés" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CafeEscuro}" />
+                    <Label Text="Toque para ver nossos cafés quentes e gelados." TextColor="{StaticResource CafeMedio}" />
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- CARD 2: Abre a página de Promoções -->
+            <Border Style="{StaticResource CardCafeteria}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardPromocoesTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Label Text="Combos e Promoções" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CarameloDestaque}" />
+                    <Label Text="Descontos especiais de café + acompanhamento." TextColor="{StaticResource CafeMedio}" />
+                </VerticalStackLayout>
+            </Border>
+                
+            <!-- CARD 3: Abre a página Sobre -->
+            <Border Style="{StaticResource CardCafeteria}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardSobreTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Label Text="Nossa História e Localização" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CafeEscuro}" />
+                    <Label Text="Conheça nossa cafeteria e horários de funcionamento." TextColor="{StaticResource CafeMedio}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

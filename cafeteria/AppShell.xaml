@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
+    xmlns:global="http://schemas.microsoft.com/dotnet/maui/global"
     x:Class="cafeteria.AppShell"
     xmlns="http://microsoft.com"
     xmlns:x="http://microsoft.com"
@@ -13,13 +14,12 @@
     <!-- Cabeçalho do Menu Lateral -->
     <Shell.FlyoutHeader>
         <VerticalStackLayout BackgroundColor="{StaticResource CafeEscuro}" Padding="20">
-            <Label Text="☕ Cafeteria Grão Mestre" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <Label Text="Cafeteria Grão Mestre" TextColor="White" FontSize="20" FontAttributes="Bold"/>
             <Label Text="O melhor café da região" TextColor="#D7CCC8" FontSize="14"/>
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
 
     <FlyoutItem Title="Início e Cardápio" FlyoutDisplayOptions="AsMultipleItems">
-
         <!-- Aba 1 do Rodapé -->
         <Tab Title="Home">
             <Tab.Icon>
@@ -51,5 +51,4 @@
         </FlyoutItem.Icon>
         <ShellContent ContentTemplate="{DataTemplate views:SobrePage}" Route="SobrePage" />
     </FlyoutItem>
-
 </Shell>
